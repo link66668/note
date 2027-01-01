@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1110" height="1056" viewBox="0 0 1110 1056" role="img" aria-labelledby="title desc">
+<title id="title">超重行李费判定树</title><desc id="desc">先按舱位，再按国内或国外乘客、是否为残疾乘客分支，最后判断行李重量是否超过 30 kg。W 的单位为千克，收费单位为元。</desc>
+<defs><marker id="arr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path fill="#182332" d="M0 0 L12 5 L0 10 L2 5 Z"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<g stroke="#182332" stroke-width="2.2" fill="none" stroke-linejoin="round" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, SimHei, sans-serif" text-anchor="middle">
+<rect x="16" y="502.0" width="148" height="52" fill="#edf3fa"/>
+<text x="90.0" y="536.21" stroke="none" fill="#131f30" font-size="23" font-weight="600">行李费计算</text>
+<path d="M164 528 H194.0 M194.0 268 V788" stroke-width="1.85"/>
+<path d="M194.0 268 H224" marker-end="url(#arr)" stroke-width="1.85"/>
+<path d="M194.0 788 H224" marker-end="url(#arr)" stroke-width="1.85"/>
+<rect x="224" y="243.0" width="118" height="50" fill="#f4f7fb"/>
+<text x="283.0" y="275.85" stroke="none" fill="#131f30" font-size="22" font-weight="600">头等舱</text>
+<path d="M342 268 H371.0 M371.0 138 V398" stroke-width="1.85"/>
+<path d="M371.0 138 H400" marker-end="url(#arr)" stroke-width="1.85"/>
+<path d="M371.0 398 H400" marker-end="url(#arr)" stroke-width="1.85"/>
+<rect x="400" y="114.0" width="143" height="48" fill="white"/>
+<text x="471.5" y="145.85" stroke="none" fill="#131f30" font-size="22" font-weight="400">国内乘客</text>
+<path d="M543 138 H572.5 M572.5 73 V203" stroke-width="1.85"/>
+<path d="M572.5 73 H602" marker-end="url(#arr)" stroke-width="1.85"/>
+<path d="M572.5 203 H602" marker-end="url(#arr)" stroke-width="1.85"/>
+<rect x="602" y="50.0" width="140" height="46" fill="white"/>
+<text x="672.0" y="80.85" stroke="none" fill="#131f30" font-size="22" font-weight="400">残疾乘客</text>
+<path d="M742 73 H768.5 M768.5 45 V101" stroke-width="1.85"/>
+<path d="M768.5 45 H795" marker-end="url(#arr)" stroke-width="1.85"/>
+<path d="M768.5 101 H795" marker-end="url(#arr)" stroke-width="1.85"/>
+<rect x="795" y="23.0" width="298" height="44" fill="#eef5fa"/>
+<text x="944.0" y="52.5" stroke="none" fill="#131f30" font-size="21" font-weight="600">W &gt; 30  →  (W − 30) × 2</text>
+<rect x="795" y="79.0" width="298" height="44" fill="white"/>
+<text x="944.0" y="108.5" stroke="none" fill="#131f30" font-size="21" font-weight="400">W ≤ 30  →  免费</text>
+<rect x="602" y="180.0" width="140" height="46" fill="white"/>
+<text x="672.0" y="210.85" stroke="none" fill="#131f30" font-size="22" font-weight="400">正常乘客</text>
+<path d="M742 203 H768.5 M768.5 175 V231" stroke-width="1.85"/>
+<path d="M768.5 175 H795" marker-end="url(#arr)" stroke-width="1.85"/>
+<path d="M768.5 231 H795" marker-end="url(#arr)" stroke-width="1.85"/>
+<rect x="795" y="153.0" width="298" height="44" fill="#eef5fa"/>
+<text x="944.0" y="182.5" stroke="none" fill="#131f30" font-size="21" font-weight="600">W &gt; 30  →  (W − 30) × 4</text>
+<rect x="795" y="209.0" width="298" height="44" fill="white"/>
+<text x="944.0" y="238.5" stroke="none" fill="#131f30" font-size="21" font-weight="400">W ≤ 30  →  免费</text>
+<rect x="400" y="374.0" width="143" height="48" fill="white"/>
+<text x="471.5" y="405.85" stroke="none" fill="#131f30" font-size="22" font-weight="400">国外乘客</text>
+<path d="M543 398 H572.5 M572.5 333 V463" stroke-width="1.85"/>
+<path d="M572.5 333 H602" marker-end="url(#arr)" stroke-width="1.85"/>
+<path d="M572.5 463 H602" marker-end="url(#arr)" stroke-width="1.85"/>
+<rect x="602" y="310.0" width="140" height="46" fill="white"/>
+<text x="672.0" y="340.85" stroke="none" fill="#131f30" font-size="22" font-weight="400">残疾乘客</text>
+<path d="M742 333 H768.5 M768.5 305 V361" stroke-width="1.85"/>
+<path d="M768.5 305 H795" marker-end="url(#arr)" stroke-width="1.85"/>
+<path d="M768.5 361 H795" marker-end="url(#arr)" stroke-width="1.85"/>
+<rect x="795" y="283.0" width="298" height="44" fill="#eef5fa"/>
+<text x="944.0" y="312.5" stroke="none" fill="#131f30" font-size="21" font-weight="600">W &gt; 30  →  (W − 30) × 4</text>
+<rect x="795" y="339.0" width="298" height="44" fill="white"/>
+<text x="944.0" y="368.5" stroke="none" fill="#131f30" font-size="21" font-weight="400">W ≤ 30  →  免费</text>
+<rect x="602" y="440.0" width="140" height="46" fill="white"/>
+<text x="672.0" y="470.85" stroke="none" fill="#131f30" font-size="22" font-weight="400">正常乘客</text>
+<path d="M742 463 H768.5 M768.5 435 V491" stroke-width="1.85"/>
+<path d="M768.5 435 H795" marker-end="url(#arr)" stroke-width="1.85"/>
+<path d="M768.5 491 H795" marker-end="url(#arr)" stroke-width="1.85"/>
+<rect x="795" y="413.0" width="298" height="44" fill="#eef5fa"/>
+<text x="944.0" y="442.5" stroke="none" fill="#131f30" font-size="21" font-weight="600">W &gt; 30  →  (W − 30) × 8</text>
+<rect x="795" y="469.0" width="298" height="44" fill="white"/>
+<text x="944.0" y="498.5" stroke="none" fill="#131f30" font-size="21" font-weight="400">W ≤ 30  →  免费</text>
+<rect x="224" y="763.0" width="118" height="50" fill="#f4f7fb"/>
+<text x="283.0" y="795.85" stroke="none" fill="#131f30" font-size="22" font-weight="600">其他舱</text>
+<path d="M342 788 H371.0 M371.0 658 V918" stroke-width="1.85"/>
+<path d="M371.0 658 H400" marker-end="url(#arr)" stroke-width="1.85"/>
+<path d="M371.0 918 H400" marker-end="url(#arr)" stroke-width="1.85"/>
+<rect x="400" y="634.0" width="143" height="48" fill="white"/>
+<text x="471.5" y="665.85" stroke="none" fill="#131f30" font-size="22" font-weight="400">国内乘客</text>
+<path d="M543 658 H572.5 M572.5 593 V723" stroke-width="1.85"/>
+<path d="M572.5 593 H602" marker-end="url(#arr)" stroke-width="1.85"/>
+<path d="M572.5 723 H602" marker-end="url(#arr)" stroke-width="1.85"/>
+<rect x="602" y="570.0" width="140" height="46" fill="white"/>
+<text x="672.0" y="600.85" stroke="none" fill="#131f30" font-size="22" font-weight="400">残疾乘客</text>
+<path d="M742 593 H768.5 M768.5 565 V621" stroke-width="1.85"/>
+<path d="M768.5 565 H795" marker-end="url(#arr)" stroke-width="1.85"/>
+<path d="M768.5 621 H795" marker-end="url(#arr)" stroke-width="1.85"/>
+<rect x="795" y="543.0" width="298" height="44" fill="#eef5fa"/>
+<text x="944.0" y="572.5" stroke="none" fill="#131f30" font-size="21" font-weight="600">W &gt; 30  →  (W − 30) × 3</text>
+<rect x="795" y="599.0" width="298" height="44" fill="white"/>
+<text x="944.0" y="628.5" stroke="none" fill="#131f30" font-size="21" font-weight="400">W ≤ 30  →  免费</text>
+<rect x="602" y="700.0" width="140" height="46" fill="white"/>
+<text x="672.0" y="730.85" stroke="none" fill="#131f30" font-size="22" font-weight="400">正常乘客</text>
+<path d="M742 723 H768.5 M768.5 695 V751" stroke-width="1.85"/>
+<path d="M768.5 695 H795" marker-end="url(#arr)" stroke-width="1.85"/>
+<path d="M768.5 751 H795" marker-end="url(#arr)" stroke-width="1.85"/>
+<rect x="795" y="673.0" width="298" height="44" fill="#eef5fa"/>
+<text x="944.0" y="702.5" stroke="none" fill="#131f30" font-size="21" font-weight="600">W &gt; 30  →  (W − 30) × 6</text>
+<rect x="795" y="729.0" width="298" height="44" fill="white"/>
+<text x="944.0" y="758.5" stroke="none" fill="#131f30" font-size="21" font-weight="400">W ≤ 30  →  免费</text>
+<rect x="400" y="894.0" width="143" height="48" fill="white"/>
+<text x="471.5" y="925.85" stroke="none" fill="#131f30" font-size="22" font-weight="400">国外乘客</text>
+<path d="M543 918 H572.5 M572.5 853 V983" stroke-width="1.85"/>
+<path d="M572.5 853 H602" marker-end="url(#arr)" stroke-width="1.85"/>
+<path d="M572.5 983 H602" marker-end="url(#arr)" stroke-width="1.85"/>
+<rect x="602" y="830.0" width="140" height="46" fill="white"/>
+<text x="672.0" y="860.85" stroke="none" fill="#131f30" font-size="22" font-weight="400">残疾乘客</text>
+<path d="M742 853 H768.5 M768.5 825 V881" stroke-width="1.85"/>
+<path d="M768.5 825 H795" marker-end="url(#arr)" stroke-width="1.85"/>
+<path d="M768.5 881 H795" marker-end="url(#arr)" stroke-width="1.85"/>
+<rect x="795" y="803.0" width="298" height="44" fill="#eef5fa"/>
+<text x="944.0" y="832.5" stroke="none" fill="#131f30" font-size="21" font-weight="600">W &gt; 30  →  (W − 30) × 6</text>
+<rect x="795" y="859.0" width="298" height="44" fill="white"/>
+<text x="944.0" y="888.5" stroke="none" fill="#131f30" font-size="21" font-weight="400">W ≤ 30  →  免费</text>
+<rect x="602" y="960.0" width="140" height="46" fill="white"/>
+<text x="672.0" y="990.85" stroke="none" fill="#131f30" font-size="22" font-weight="400">正常乘客</text>
+<path d="M742 983 H768.5 M768.5 955 V1011" stroke-width="1.85"/>
+<path d="M768.5 955 H795" marker-end="url(#arr)" stroke-width="1.85"/>
+<path d="M768.5 1011 H795" marker-end="url(#arr)" stroke-width="1.85"/>
+<rect x="795" y="933.0" width="298" height="44" fill="#eef5fa"/>
+<text x="944.0" y="962.5" stroke="none" fill="#131f30" font-size="21" font-weight="600">W &gt; 30  →  (W − 30) × 12</text>
+<rect x="795" y="989.0" width="298" height="44" fill="white"/>
+<text x="944.0" y="1018.5" stroke="none" fill="#131f30" font-size="21" font-weight="400">W ≤ 30  →  免费</text>
+</g>
+</svg>

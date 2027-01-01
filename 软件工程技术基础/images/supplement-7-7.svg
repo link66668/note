@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="834" height="732" viewBox="0 0 834 732" role="img" aria-labelledby="title desc">
+<title id="title">公交一卡通上车刷卡扣款 PAD 图</title><desc id="desc">读卡后，若有未完成的刷卡记录，则确定异常刷卡费用、扣费并删除该记录。显示实际余额，读取站点数据。余额不足时报警，否则将上车站点写入卡。</desc>
+<defs><marker id="arr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path fill="#101010" d="M0 0 L12 5 L0 10 L2 5 Z"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<g stroke="#101010" stroke-width="2.2" fill="none" stroke-linejoin="round" font-family="Noto Serif CJK SC, Songti SC, SimSun, serif" text-anchor="middle">
+<path d="M30 15 V711" stroke-width="3"/>
+<rect x="30" y="33.0" width="514" height="60" fill="white"/>
+<text x="287.0" y="73.0" stroke="none" fill="#101010" font-size="28" font-weight="400">读卡，取得余额和未完成的刷卡记录</text>
+<path d="M30 296 H445 M30 390 H391 M356 296 L327 343 L356 390" stroke-width="2.8"/>
+<text x="178" y="353.0" stroke="none" fill="#101010" font-size="28" font-weight="400">有未完成的刷卡记录</text>
+<path d="M445 115 V296" stroke-width="2.8"/>
+<rect x="445" y="126.0" width="355" height="58" fill="white"/>
+<text x="622.5" y="165.0" stroke="none" fill="#101010" font-size="28" font-weight="400">确定异常刷卡费用</text>
+<rect x="445" y="199.0" width="355" height="58" fill="white"/>
+<text x="622.5" y="238.0" stroke="none" fill="#101010" font-size="28" font-weight="400">余额 ← 余额 − 费用</text>
+<rect x="445" y="272.0" width="355" height="58" fill="white"/>
+<text x="622.5" y="311.0" stroke="none" fill="#101010" font-size="28" font-weight="400">删除未完成的刷卡记录</text>
+<rect x="30" y="419.0" width="275" height="58" fill="white"/>
+<text x="167.5" y="458.0" stroke="none" fill="#101010" font-size="28" font-weight="400">显示实际余额</text>
+<rect x="30" y="495.0" width="370" height="58" fill="white"/>
+<text x="215.0" y="534.0" stroke="none" fill="#101010" font-size="28" font-weight="400">读取刷卡机的站点数据</text>
+<path d="M30 604 H372 M30 693 H372 M240 604 L214 648.5 L240 693" stroke-width="2.8"/>
+<text x="122" y="658.5" stroke="none" fill="#101010" font-size="28" font-weight="400">余额不足</text>
+<rect x="372" y="579.0" width="243" height="50" fill="white"/>
+<text x="493.5" y="613.64" stroke="none" fill="#101010" font-size="27" font-weight="400">余额不足报警</text>
+<rect x="372" y="668.0" width="427" height="50" fill="white"/>
+<text x="585.5" y="702.64" stroke="none" fill="#101010" font-size="27" font-weight="400">将当前站点作为上车站点写入卡</text>
+</g>
+</svg>

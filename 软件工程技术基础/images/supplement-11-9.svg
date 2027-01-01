@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="530" height="552" viewBox="0 0 530 552" role="img" aria-labelledby="title desc">
+<title id="title">图 11-4 的等效程序流程图</title><desc id="desc">先执行 U。每次判断原条件 P，为真时先执行 V 再执行 U，然后重新判断 P，为假时退出。</desc>
+<defs><marker id="arr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path fill="#182332" d="M0 0 L12 5 L0 10 L2 5 Z"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<g stroke="#182332" stroke-width="2.2" fill="none" stroke-linejoin="round" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, SimHei, sans-serif" text-anchor="middle">
+<path d="M245 14 V60" marker-end="url(#arr)" stroke-width="2.45"/>
+<rect x="162" y="60.0" width="166" height="60" fill="white"/>
+<text x="245.0" y="100.71" stroke="none" fill="#131f30" font-size="30" font-weight="600">U</text>
+<path d="M245 120 V185" marker-end="url(#arr)" stroke-width="2.45"/>
+<path d="M245 185 L346 235 L245 285 L144 235 Z" stroke-width="2.2"/>
+<text x="245" y="245.71" stroke="none" fill="#131f30" font-size="30" font-weight="600">P</text>
+<path d="M245 285 V338" marker-end="url(#arr)" stroke-width="2.45"/>
+<text x="219" y="317.85" stroke="none" fill="#131f30" font-size="22" font-weight="600">T</text>
+<rect x="162" y="338.0" width="166" height="60" fill="white"/>
+<text x="245.0" y="378.71" stroke="none" fill="#131f30" font-size="30" font-weight="600">V</text>
+<path d="M245 398 V435" marker-end="url(#arr)" stroke-width="2.45"/>
+<rect x="162" y="435.0" width="166" height="60" fill="white"/>
+<text x="245.0" y="475.71" stroke="none" fill="#131f30" font-size="30" font-weight="600">U</text>
+<path d="M245 495 V523 H53 V151 H245" marker-end="url(#arr)" stroke-width="2.45"/>
+<path d="M346 235 H461 V523" marker-end="url(#arr)" stroke-width="2.45"/>
+<text x="398" y="222.85" stroke="none" fill="#131f30" font-size="22" font-weight="600">F</text>
+<circle cx="245" cy="151" r="3" fill="#182332"/>
+</g>
+</svg>
