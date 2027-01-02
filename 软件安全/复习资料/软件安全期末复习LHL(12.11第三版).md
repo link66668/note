@@ -440,7 +440,7 @@ return 0;
 
 **8.5 EBP**：扩展基指针。主要用与存放在进入call以后的ESP的值，便于退出的时候回复ESP的值，达到堆栈平衡的目的。
 
-### 9. 进程使用的内存分类（填空题，考了n次）
+### 9. 进程使用的内存分类 ==（填空题，考了 n 次）==
 
 **9.1 代码区**：这个区域存储着被装入执行的二进制机器代码，处理器会到这个区域取指并执行。  
 **9.2 数据区**：用于存储全局变量等。  
@@ -491,7 +491,7 @@ int funca()
 
 ![[软件安全/images/原件21-012-084.png|438]]
 
-**12.2 〔考试〕** 在函数栈帧中，一般包含以下几类重要信息。（考了几次）
+**12.2 〔考试〕在函数栈帧中，一般包含以下几类重要信息。** ==（考了几次）==
 
 %% 1. %%
 
@@ -639,7 +639,7 @@ break;
 
 ## 2.2 常见的字符串操作错误
 
-**〔考试〕** 最常见的错误有（考了n次了）：无界字符串复制、空结尾错误、字符串截断、差一错误、数组写入越界、不恰当的数据处理
+**〔考试〕最常见的错误有** ==（考了 n 次了）==：无界字符串复制、空结尾错误、字符串截断、差一错误、数组写入越界、不恰当的数据处理
 
 ### 1. 无边界字符串复制
 
@@ -797,7 +797,10 @@ some@badguy.net
 
 ### 1. 程序栈
 
-**1.1 〔练习与考试〕** 栈通过存储下列内容来追踪程序的执行和状态：调用函数的返回地址、函数参数、局部（临时）变量
+**1.1 〔练习与考试〕** 栈通过存储下列内容来追踪程序的执行和状态：
+调用函数的返回地址、
+函数参数、
+局部（临时）变量
 
 **1.2 在下列情况下栈需要被修改**：在函数调用期间、函数初始化期间、从子例程返回时
 
@@ -1053,7 +1056,7 @@ strlcat()函数把非空结尾的字符串src连接到dst末尾（不超过size�
 
 **1.3** 对象指针也可以被修改，从而执行任意代码。
 
-### 2. 缓冲区溢出覆写指针条件（考了n次）
+### 2. 缓冲区溢出覆写指针条件 ==（考了 n 次）==
 
 **2.1** 缓冲区与目标指针必须分配在同一个段内。  
 **2.2** 缓冲区必须位于比目标指针更低的内存地址处。  
@@ -1085,26 +1088,38 @@ static int local_static_uninit; /* BSS segment, local */
 
 ### 4. 函数指针举例
 
-考试练习题：什么情况缓冲区溢出？要记一下每行代码作用类似的。（考了n次）argv[1]的长度大于BUFFSIZE就会发生缓冲区溢出。
+**〔考试练习题〕什么情况下会发生缓冲区溢出？** ==（考了 n 次）==
+
+**复习要求**：能说明下列程序中每行代码的作用。
 
 ~~~c
 void good_function(const char *str) {
-//do something
+    // do something
 }
+
 int main(int argc, char **argv) {
-if (argc !=2){
-printf("Usage: prog_name <string1>\n");
-exit(-1);}
-static char buff [BUFFSIZE]; // 存储于BSS段
-static void (*funcPtr)(const char *str); // 存储于BSS段
-funcPtr = &good_function;
-strncpy(buff, argv[1], strlen(argv[1])); // argv[1]的长度大于BUFFSIZE就会发生缓冲区溢出
+    if (argc != 2) {
+        printf("Usage: prog_name <string1>\n");
+        exit(-1);
+    }
+
+    static char buff[BUFFSIZE];              // 存储于 BSS 段
+    static void (*funcPtr)(const char *str); // 存储于 BSS 段
+
+    funcPtr = &good_function;
+    strncpy(buff, argv[1], strlen(argv[1]));
+    (void)(*funcPtr)(argv[2]);
+    return 0;
+}
 ~~~
 
-~~~c
-void)(*funcPtr)(argv[2]);
-return 0;}
-~~~
+> [!answer]- 参考答案
+> 当 `strlen(argv[1]) > BUFFSIZE` 时，写入的字节数超过了数组 `buff` 的容量，发生缓冲区溢出。
+>
+> **AI 补充｜边界情况**：当长度恰好等于 `BUFFSIZE` 时，这次复制不会越界，但 `buff` 中没有字符串结束符 `\0`。这里指定的复制长度是源字符串的长度，不包含结束符。
+
+> [!warning] AI 补充｜原例的参数下标
+> 与 [[软件安全/笔记/3.1 指针安全|指针安全笔记]] 一致，原例保留了 `argv[2]`。通过参数检查时，`argc == 2`，因此 `argv[2]` 是空指针。若要传入用户提供的唯一字符串参数，应使用 `argv[1]`。
 
 程序存在漏洞可被缓冲区溢出利用。缓冲区和函数指针都未初始化，因此存在于BSS段。
 
@@ -1123,7 +1138,7 @@ strncpy(buff, argv[1], strlen(argv[1]));
 
 ### 5. 对象指针举例
 
-考试练习题：哪一行会发生任意内存写？（考了n次）
+**〔考试练习题〕哪一行会发生任意内存写？** ==（考了 n 次）==
 
 ~~~c
 void foo(void * arg, size_t len) {
@@ -1147,41 +1162,55 @@ Intel 32 Architectures：sizeof(void*) = sizeof(int) = sizeof(long) = 4B
 
 **〔练习〕** **6.1** IC存储了将要执行的下一条指令地址。
 
-**6.2** IC不能被直接访问，在顺序执行代码时递增，也可以由控制转移指令间接修改：jmp、Conditional jumps、call、ret。
+**6.2 IC 的变化**：IC 不能被直接访问。顺序执行代码时，IC 自动递增；控制转移指令可以间接修改 IC，例如 `jmp`、条件跳转（Conditional jumps）、`call` 和 `ret`。
+
+**C 代码：比较两种函数调用方式**
 
 ~~~c
 int _tmain(int argc, _TCHAR* argv[]) {
-if (argc !=1){
-printf("Usage: prog_name\n");
-exit(-1);
+    if (argc != 1) {
+        printf("Usage: prog_name\n");
+        exit(-1);
+    }
+
+    static void (*funcPtr)(const char *str);
+    funcPtr = &good_function;
+
+    (void)(*funcPtr)("hi ");   // 通过函数指针间接调用 good_function
+    good_function("there!\n"); // 直接调用，不能通过改写 funcPtr 改变调用目标
+
+    return 0;
 }
-static void (*funcPtr)(const char *str);
-funcPtr = &good_function;
-(void)(*funcPtr)("hi "); // 使用指针调用good function
-good_function("there!\n"); // 直接调用good function，不可以被覆写
-return 0;
-}
-上述代码反汇编：
-(void)(*funcPtr)("hi");
-00424178 mov esi, esp 
-0042417A push offset string "hi" (46802Ch)
 ~~~
 
-~~~asm
-0042417F call dword ptr [funcPtr (478400h)]// 第一个调用good function机器码ff 15 00 84 47 00最后4个字节包含了被调用函数的地址00424185 add esp, 4 00424188 cmp esi, esp good_function("there!\n");
-~~~
+**上述代码的反汇编**
 
 ~~~asm
-0042418F push offset string "there!\n" (468020h)
+; 第一次：通过函数指针间接调用
+00424178  mov  esi, esp
+0042417A  push offset string "hi " (46802Ch)
+0042417F  call dword ptr [funcPtr (478400h)]
+00424185  add  esp, 4
+00424188  cmp  esi, esp
+
+; 第二次：直接调用
+0042418F  push offset string "there!\n" (468020h)
+00424194  call good_function (422479h)
+00424199  add  esp, 4
 ~~~
 
-~~~asm
-00424194 call good_function (422479h)
-~~~
+**两条 `call` 指令的对比**
 
-~~~asm
-// 第二个调用good function机器码e8 e0 e2 ff ff最后4字节被调用函数的相对偏移量00424199 add esp, 4问题：存储在0x00478400中的地址是0x00422479，该地址表示good_function函数的入口地址。
-~~~
+| 调用方式 | 指令地址       | 机器码（原文）             | 最后 4 个字节表示什么                        |
+| ---- | ---------- | ------------------- | ----------------------------------- |
+| 间接调用 | `0042417F` | `FF 15 00 84 47 00` | 函数指针 `funcPtr` 的存储地址，需从该位置读取函数入口地址。 |
+| 直接调用 | `00424194` | `E8 E0 E2 FF FF`    | 被调用函数的入口地址相对于下一条指令地址的偏移量。           |
+
+
+**问题**：地址 `0x00478400` 中存储的值是什么？它表示什么？
+
+> [!answer]- 原文参考答案
+> 存储的值是 `0x00422479`，表示 `good_function` 函数的入口地址。
 
 **6.3 静态调用对于函数地址使用立即数**：指令中地址被编码。计算地址，然后放入IC。不改变执行指令，IC不会改变。  
 **6.4 通过函数指针的调用是间接引用**：IC的下一个值存储在内存中，其可以被改变。  
@@ -1891,7 +1920,7 @@ FD->bk = BK->fd = P：现在BK包含有函数指针的地址（指针值减8）�
 
 当frontlink()执行完毕后，second块的前向指针和后向指针都分别指向函数指针。
 
-### 7. 〔练习与考试〕 双重释放漏洞（考了n次）
+### 7. 〔练习与考试〕 双重释放漏洞 ==（考了 n 次）==
 
 **7.1** 这种类型的漏洞是由于对同一块内存释放两次所造成的（在这两次释放之间没有对内存进行重新分配，被释放的内存块相邻的内存块必须已分配）  
 **7.2** 要成功地利用双重释放漏洞，有两个条件必须满足：被释放的内存块必须在内存中独立存在、该内存所被放入的筐（bin）必须为空。  
@@ -2799,7 +2828,7 @@ SintException(ARITHMETIC_integer);}
 
 Integer整数溢出例子：
 
-**〔考试〕** \*考试原题（重点，考了n次）：指出并分析下面程序的整数溢出问题
+**〔考试〕考试原题：指出并分析下面程序的整数溢出问题** ==（重点，考了 n 次）==
 
 ~~~cpp
 void getComment(unsigned int len, char *src) {
@@ -3421,7 +3450,7 @@ int func(char *user){printf(user);}
 **4.1** 格式字符串漏洞通常是在程序崩溃的时候才被发现。  
 **4.2** 在UNIX系统中，存取无效的指针会引起进程收到SIGSEGV信号。除非能够捕捉并处理，否则程序将会非正常终止并导致核心转储。与之类似，在Windows中读取一个未映射的地址将会导致系统的一般保护错误并导致程序非正常终止。
 
-**4.3** （多次考）当用printf("%s%s%s%s%s%s%s%s%s%s%s%s")格式字符串调用格式化输出函数时，就会触发无效指针存取或未映射的地址读取。转换指示符%s显示执行栈上相应参数所指定的地址的内存。由于在这个例子中没有提供字符串参数，因此printf()可以读取栈中任意内存位置，直到格式字符串耗尽或者遇到一个无效指针或未映射地址为止。
+**4.3** ==（多次考）== 当用printf("%s%s%s%s%s%s%s%s%s%s%s%s")格式字符串调用格式化输出函数时，就会触发无效指针存取或未映射的地址读取。转换指示符%s显示执行栈上相应参数所指定的地址的内存。由于在这个例子中没有提供字符串参数，因此printf()可以读取栈中任意内存位置，直到格式字符串耗尽或者遇到一个无效指针或未映射地址为止。
 
 ***5. 查看栈内容***：攻击者还可以利用格式化输出函数来检查内存的内容。
 
