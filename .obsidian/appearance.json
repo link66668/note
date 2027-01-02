@@ -4,5 +4,6 @@
     "claudian-conversation-scroll",
     "softsec-review-levels"
   ],
-  "showRibbon": true
+  "showRibbon": true,
+  "theme": "moonstone"
 }
