@@ -1,0 +1,8 @@
+{
+  "cssTheme": "Things",
+  "enabledCssSnippets": [
+    "claudian-conversation-scroll",
+    "softsec-review-levels"
+  ],
+  "showRibbon": true
+}

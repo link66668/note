@@ -15,10 +15,13 @@
 !.gitignore
 !.gitattributes
 
-# 5. 仅同步当前仓库的 CSS 片段，其余 Obsidian 配置由各设备独立维护
+# 5. 同步当前仓库的主题、CSS 片段与外观设置，其余 Obsidian 配置由各设备独立维护
 .obsidian/
 !/.obsidian/
 /.obsidian/*
+!/.obsidian/appearance.json
+!/.obsidian/themes/
+!/.obsidian/themes/**
 !/.obsidian/snippets/
 /.obsidian/snippets/*
 !/.obsidian/snippets/*.css
