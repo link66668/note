@@ -1,0 +1,25 @@
+/* Claudian: let the conversation own vertical scrolling.
+   Scoped to message bodies; composer and navigation keep their own scrolling. */
+.claudian-container .claudian-message {
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.claudian-container .claudian-message-content,
+.claudian-container .claudian-text-block,
+.claudian-container .claudian-thinking-content {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* Keep wide code and tool output horizontally scrollable, without a height cap. */
+.claudian-container .claudian-message-content pre,
+.claudian-container .claudian-tool-content .claudian-tool-script-code,
+.claudian-container .claudian-tool-content .claudian-tool-script-output {
+  height: auto !important;
+  max-height: none !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  overscroll-behavior-y: auto;
+}

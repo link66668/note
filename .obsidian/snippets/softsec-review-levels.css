@@ -1,0 +1,47 @@
+/* 软件安全复习第三版 · 仅用于 cssclasses: softsec-review-levels */
+.theme-light .softsec-review-levels {
+  --sr-chapter: #7136a0;
+  --sr-section: #1e58ac;
+  --sr-topic: #006d9c;
+  --sr-group: #984907;
+  --sr-step: #ad3057;
+}
+.theme-dark .softsec-review-levels {
+  --sr-chapter: #d4adff;
+  --sr-section: #8fbfff;
+  --sr-topic: #72d1ff;
+  --sr-group: #ffbd76;
+  --sr-step: #ff95b5;
+}
+
+/* 一级、二级、三级标题。 */
+.softsec-review-levels:is(.markdown-preview-view, .markdown-rendered, .markdown-source-view) {
+  --h1-color: var(--sr-chapter);
+  --h2-color: var(--sr-section);
+  --h3-color: var(--sr-topic);
+}
+.softsec-review-levels :is(h1, .cm-header-1) { color: var(--sr-chapter); }
+.softsec-review-levels :is(h2, .cm-header-2) { color: var(--sr-section); }
+.softsec-review-levels :is(h3, .cm-header-3) { color: var(--sr-topic); }
+
+/* 加粗的分组标题，如 13.1。 */
+.softsec-review-levels.markdown-rendered p strong,
+.softsec-review-levels.markdown-source-view .cm-line:not(.HyperMD-codeblock, .HyperMD-table-row) .cm-strong {
+  color: var(--sr-group);
+}
+
+/* 独立题号与行内知识点使用粗斜体标记，颜色与三级标题一致。 */
+.softsec-review-levels.markdown-rendered p :is(em strong, strong em),
+.softsec-review-levels.markdown-rendered p :is(strong:has(> em), em:has(> strong)),
+.softsec-review-levels.markdown-source-view .cm-line .cm-strong.cm-em {
+  color: var(--sr-topic);
+  font-style: normal;
+}
+
+/* 有序列表只突出编号和关键词，说明文字沿用主题的正文色。 */
+.softsec-review-levels.markdown-rendered ol > li::marker,
+.softsec-review-levels.markdown-rendered ol > li :is(strong, .list-number),
+.softsec-review-levels.markdown-source-view .cm-line.HyperMD-list-line :is(.cm-formatting-list-ol, .cm-strong) {
+  color: var(--sr-step);
+  font-weight: 650;
+}

@@ -15,8 +15,14 @@
 !.gitignore
 !.gitattributes
 
-# 5. Obsidian 配置由各设备独立维护，不参与同步
+# 5. 仅同步当前仓库的 CSS 片段，其余 Obsidian 配置由各设备独立维护
 .obsidian/
+!/.obsidian/
+/.obsidian/*
+!/.obsidian/snippets/
+/.obsidian/snippets/*
+!/.obsidian/snippets/*.css
+
 .claudian/
 数学建模/
 
